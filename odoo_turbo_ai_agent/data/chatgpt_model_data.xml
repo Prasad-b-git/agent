@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- ChatGPT models will be populated dynamically via "Sync OpenAI Models" button -->
+        <!-- No static models defined - use the sync functionality to fetch latest models -->
+    </data>
+</odoo>

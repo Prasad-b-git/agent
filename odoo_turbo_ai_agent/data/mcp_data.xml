@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Default MCP Client Configuration -->
+        <record id="default_mcp_client_config" model="mcp.client.config">
+            <field name="name">Default MCP Configuration</field>
+            <field name="license_key"></field>
+            <field name="domain_name">localhost</field>
+            <field name="db_host">localhost</field>
+            <field name="db_port">5432</field>
+        </record>
+
+        <!-- Sample MCP Server Configurations -->
+        <record id="sample_odoo_mcp_server" model="mcp.server.config">
+            <field name="name">Odoo Database Server</field>
+            <field name="command">python</field>
+            <field name="args">["server/server.py"]</field>
+            <field name="server_type">stdio</field>
+            <field name="client_config_id" ref="default_mcp_client_config"/>
+            <field name="active">True</field>
+        </record>
+
+        <record id="sample_file_mcp_server" model="mcp.server.config">
+            <field name="name">File System Server</field>
+            <field name="command">npx</field>
+            <field name="args">["@modelcontextprotocol/server-filesystem", "/path/to/allowed/files"]</field>
+            <field name="server_type">stdio</field>
+            <field name="client_config_id" ref="default_mcp_client_config"/>
+            <field name="active">False</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="chat_template" name="MCP Chat Interface">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <div class="container-fluid h-100">
+                    <div class="row h-100">
+                        <!-- Sidebar -->
+                        <div class="col-md-3 bg-light p-3">
+                            <h5>MCP Chat</h5>
+                            <hr/>
+                            <div class="mb-3">
+                                <label for="serverSelect" class="form-label">Select Server</label>
+                                <select class="form-select" id="serverSelect">
+                                    <option value="">Select MCP Server...</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary w-100" id="connectBtn">Connect</button>
+                            <hr/>
+                            <div class="connection-status">
+                                <small class="text-muted">Status: <span id="connectionStatus">Disconnected</span></small>
+                            </div>
+                        </div>
+                        
+                        <!-- Chat Area -->
+                        <div class="col-md-9 d-flex flex-column h-100">
+                            <div class="chat-header p-3 border-bottom">
+                                <h4>AI Chat Assistant</h4>
+                                <small class="text-muted">Powered by OpenAI and MCP</small>
+                            </div>
+                            
+                            <div class="chat-messages flex-grow-1 p-3" id="chatMessages">
+                                <div class="welcome-message text-center text-muted mt-5">
+                                    <h5>Welcome to MCP Chat!</h5>
+                                    <p>Connect to an MCP server and start chatting with AI.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-input p-3 border-top">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="messageInput" placeholder="Type your message..." disabled="disabled"/>
+                                    <button class="btn btn-primary" id="sendBtn" disabled="disabled">Send</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

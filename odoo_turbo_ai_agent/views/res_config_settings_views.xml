@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="is_chatgpt_res_config_settings_view" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.is.chatgpt.inherit</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Chatgpt" string="Turbo AIAgent 🚀" name="chatgpt" logo="odoo_turbo_ai_agent/static/description/icon.png">
+                    
+                    <block title="AI Agent Configuration 🤖">
+                        <div class="col-xs-12 row o_settings_container o_chatgpt_chatgpt_container">
+                            <!-- OpenAI Configuration -->
+                            <div class="col-xs-12 col-md-6 o_setting_box">
+                                <div class="o_setting_right_pane border-start-0">
+                                    <div class="content-group">
+                                        <div class="row mt8">
+                                            <label class="col-lg-3" string="OpenAI API Key" for="openapi_api_key"/>
+                                            <field name="openapi_api_key" title="OpenAI API Key" placeholder="sk-..."/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-6 o_setting_box">
+                                <div class="o_setting_left_pane"/>
+                                <div class="o_setting_right_pane">
+                                    <span class="o_form_label">AI Model</span>
+                                    <div class="text-muted">
+                                        Select the AI model for processing requests
+                                    </div>
+                                    <div class="content-group mt16">
+                                        <field name="chatgpt_model_id" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- AI Agent Actions -->
+                            <div class="col-xs-12 o_setting_box">
+                                <div class="o_setting_right_pane border-start-0">
+                                    <span class="o_form_label">AI Agent Management</span>
+                                    <div class="text-muted mb16">
+                                        Configure and test your AI Agent integration
+                                    </div>
+                                    <div class="content-group">
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <button name="action_test_openai_connection" type="object" 
+                                                        string="Test AI Connection" 
+                                                        class="btn btn-success" 
+                                                        icon="fa-robot"
+                                                        title="Test AI Agent connectivity"/>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <button name="action_check_openai_text_models" type="object" 
+                                                        string="Sync AI Models" 
+                                                        class="btn btn-info" 
+                                                        icon="fa-refresh"
+                                                        title="Update available AI models"/>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <button name="action_initialize_ai_agent" type="object" 
+                                                        string="Initialize Agent" 
+                                                        class="btn btn-primary" 
+                                                        icon="fa-magic"
+                                                        title="Initialize AI Agent with current Odoo database"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

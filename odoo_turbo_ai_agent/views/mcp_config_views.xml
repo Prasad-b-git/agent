@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- MCP Configuration Views -->
+        <record id="view_mcp_server_config_tree" model="ir.ui.view">
+            <field name="name">mcp.server.config.tree</field>
+            <field name="model">mcp.server.config</field>
+            <field name="arch" type="xml">
+                <list string="MCP Servers">
+                    <field name="name"/>
+                    <field name="server_type"/>
+                    <field name="command"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_mcp_server_config_form" model="ir.ui.view">
+            <field name="name">mcp.server.config.form</field>
+            <field name="model">mcp.server.config</field>
+            <field name="arch" type="xml">
+                <form string="MCP Server Configuration">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="server_type"/>
+                                <field name="active"/>
+                            </group>
+                            <group>
+                                <field name="command"/>
+                                <field name="args" widget="text"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_mcp_client_config_tree" model="ir.ui.view">
+            <field name="name">mcp.client.config.tree</field>
+            <field name="model">mcp.client.config</field>
+            <field name="arch" type="xml">
+                <list string="MCP Configurations">
+                    <field name="name"/>
+                    <field name="domain_name"/>
+                    <field name="db_host"/>
+                    <field name="db_name"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_mcp_client_config_form" model="ir.ui.view">
+            <field name="name">mcp.client.config.form</field>
+            <field name="model">mcp.client.config</field>
+            <field name="arch" type="xml">
+                <form string="MCP Client Configuration">
+                    <sheet>
+                        <group>
+                            <group string="General">
+                                <field name="name"/>
+                                <field name="license_key" password="True"/>
+                                <field name="domain_name"/>
+                            </group>
+                            <group string="Database Configuration">
+                                <field name="db_host"/>
+                                <field name="db_port"/>
+                                <field name="db_name"/>
+                                <field name="db_user"/>
+                                <field name="db_password" password="True"/>
+                            </group>
+                            <group string="Odoo Credentials">
+                                <field name="username"/>
+                                <field name="password" password="True"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="MCP Servers">
+                                <field name="server_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="server_type"/>
+                                        <field name="command"/>
+                                        <field name="active"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Menu Items -->
+        <record id="action_mcp_server_config" model="ir.actions.act_window">
+            <field name="name">MCP Servers</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">mcp.server.config</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_mcp_client_config" model="ir.actions.act_window">
+            <field name="name">MCP Configurations</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">mcp.client.config</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_mcp_main"
+                  name="MCP Integration"
+                  parent="base.menu_administration"
+                  sequence="100"/>
+
+        <menuitem id="menu_mcp_config"
+                  name="MCP Configuration"
+                  parent="menu_mcp_main"
+                  action="action_mcp_client_config"
+                  sequence="10"/>
+
+        <menuitem id="menu_mcp_servers"
+                  name="MCP Servers"
+                  parent="menu_mcp_main"
+                  action="action_mcp_server_config"
+                  sequence="20"/>
+
+        <!-- MCP Chat Interface Menu -->
+        <record id="action_mcp_chat_interface" model="ir.actions.act_url">
+            <field name="name">MCP Chat Interface</field>
+            <field name="url">/mcp/chat</field>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_mcp_chat"
+                  name="Chat Interface"
+                  parent="menu_mcp_main"
+                  action="action_mcp_chat_interface"
+                  sequence="30"/>
+
+        <!-- MCP Settings Menu -->
+        <record id="action_mcp_settings" model="ir.actions.act_url">
+            <field name="name">MCP Settings</field>
+            <field name="url">/mcp/settings</field>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_mcp_settings"
+                  name="MCP Settings"
+                  parent="menu_mcp_main"
+                  action="action_mcp_settings"
+                  sequence="40"/>
+    </data>
+</odoo>
